@@ -1,0 +1,50 @@
+<div class="archive-container curtain-reveal">
+  <header class="archive-header">
+    <div class="header-top">
+      <h1 class="cinematic-title">Your Cine-Soul Archive</h1>
+      <nav class="side-nav">
+        <a routerLink="/" class="nav-link home-link" title="Home">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </a>
+        <a routerLink="/archive" class="nav-link archive-link active">My Records</a>
+      </nav>
+    </div>
+    <p class="subtitle">A history of your cinematic connects</p>
+  </header>
+
+  <div *ngIf="loading" class="loader">
+    <div class="reel-spinner"></div>
+    <p>Opening the vaults...</p>
+  </div>
+
+  <div *ngIf="!loading && movieGroups.length === 0" class="empty-state">
+    <p>Your archive is currently empty.</p>
+    <a routerLink="/" class="btn-start">Begin your first connect</a>
+  </div>
+
+  <div class="archive-grid" *ngIf="!loading && movieGroups.length > 0">
+    <div *ngFor="let group of movieGroups" class="movie-card glass-card">
+      <div class="card-header">
+        <img [src]="group.posterUrl" [alt]="group.title" class="mini-poster">
+        <div class="movie-info">
+          <h3>{{ group.title }}</h3>
+          <p>{{ group.resonances.length }} Themes Mapped</p>
+        </div>
+      </div>
+
+      <div class="resonance-details">
+        <div *ngFor="let res of group.resonances" class="resonance-item">
+          <span class="theme-tag">{{ res.theme.name }}</span>
+          <p class="note">"{{ res.note || 'Resonated deeply...' }}"</p>
+        </div>
+      </div>
+      
+      <div class="card-footer">
+        <a [routerLink]="['/resonance', group.id]" class="btn-revisit">Revisit Workshop</a>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,323 @@
+.workshop-container {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.background-poster {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(80px) brightness(0.2);
+  transform: scale(1.1);
+  z-index: 0;
+}
+
+.universal-home-link {
+  position: fixed;
+  top: 3rem;
+  right: 3rem;
+  color: var(--accent-theatre-gold);
+  opacity: 0.8;
+  z-index: 9999;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:hover { 
+    color: white; 
+    opacity: 1; 
+    transform: scale(1.2); 
+    filter: drop-shadow(0 0 10px rgba(197, 160, 89, 0.5));
+  }
+
+  svg {
+    stroke-width: 2.5;
+  }
+}
+
+.content-area {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 90vw;
+  max-width: 1400px;
+  height: 85vh;
+  gap: 4rem;
+}
+
+.movie-side {
+  flex: 0 0 35%;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+
+  .poster-frame {
+    padding: 1rem;
+
+    img {
+      width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+  }
+
+  .movie-meta {
+    flex: 1;
+    
+    h1 {
+      font-size: 2.8rem;
+      margin: 0 0 0.5rem;
+      line-height: 1.1;
+    }
+
+    .movie-focus {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text-secondary);
+      margin: 0 0 1.5rem;
+      span { color: var(--accent-theatre-gold); font-weight: 600; }
+    }
+
+    .director {
+      color: var(--accent-theatre-gold);
+      font-style: italic;
+      font-size: 1.1rem;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--glass-border);
+      width: 60px;
+      margin: 1.5rem 0;
+    }
+
+    .description {
+      color: var(--text-secondary);
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+  }
+}
+
+.resonance-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding-right: 2rem;
+
+  header {
+    h2 {
+      font-size: 2.2rem;
+      margin: 0;
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin: 0.5rem 0 0;
+    }
+  }
+}
+
+.theme-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  .theme-chip {
+    padding: 0.6rem 1.2rem;
+    border-radius: 30px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    &.selected {
+      background: var(--accent-theatre-gold);
+      color: black;
+      border-color: var(--accent-theatre-gold);
+      font-weight: 600;
+    }
+
+    &.active {
+      outline: 2px solid white;
+      outline-offset: 2px;
+    }
+
+    .edit-icon {
+      font-size: 0.8rem;
+      opacity: 0.6;
+      margin-left: 0.5rem;
+      transition: opacity 0.2s;
+
+      &:hover {
+        opacity: 1;
+        color: white;
+      }
+    }
+  }
+
+  .add-custom {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px dashed var(--glass-border);
+    border-radius: 30px;
+    padding-right: 0.5rem;
+
+    input {
+      background: transparent;
+      border: none;
+      padding: 0.6rem 1rem;
+      color: white;
+      font-size: 0.9rem;
+      width: 150px;
+
+      &:focus {
+        outline: none;
+      }
+    }
+
+    button {
+      background: var(--accent-theatre-gold);
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  }
+}
+
+.journal-area {
+  flex: 1;
+
+  .journal-card {
+    height: 100%;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    .journal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .journal-actions {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+
+        .btn-reset {
+          background: transparent;
+          border: none;
+          color: var(--text-secondary);
+          font-size: 1.1rem;
+          padding: 0;
+          cursor: pointer;
+          transition: all 0.2s;
+
+          &:hover {
+            color: #ff4d4d;
+            transform: rotate(-90deg);
+          }
+        }
+
+        .btn-close-journal {
+          background: transparent;
+          border: none;
+          color: var(--text-secondary);
+          font-size: 1.2rem;
+          cursor: pointer;
+          transition: color 0.2s;
+
+          &:hover {
+            color: white;
+          }
+        }
+      }
+    }
+
+    label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-secondary);
+
+      span {
+        color: var(--accent-theatre-gold);
+        font-weight: bold;
+      }
+    }
+
+    textarea {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      font-family: var(--font-sans);
+      resize: none;
+      line-height: 1.6;
+
+      &:focus {
+        outline: none;
+      }
+    }
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+
+  .btn-finish {
+    background: var(--accent-theatre-gold);
+    color: black;
+    border: none;
+    padding: 1.2rem 4rem;
+    font-size: 1.4rem;
+    font-family: 'DM Serif Display', serif;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform 0.2s;
+
+    &:hover:not(:disabled) {
+      transform: scale(1.02);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .btn-back {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

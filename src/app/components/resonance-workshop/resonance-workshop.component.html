@@ -1,0 +1,74 @@
+<div class="workshop-container curtain-reveal" *ngIf="movie">
+
+  <div class="background-poster" [style.backgroundImage]="'url(' + movie.posterUrl + ')'"></div>
+
+  <!-- Universal Home Icon pinned to the right -->
+  <a routerLink="/" class="universal-home-link" title="Return to Hall">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+      <polyline points="9 22 9 12 15 12 15 22"></polyline>
+    </svg>
+  </a>
+
+  <main class="content-area">
+    <section class="movie-side">
+      <div class="poster-frame glass-card">
+        <img [src]="movie.posterUrl" [alt]="movie.title">
+      </div>
+      <div class="movie-meta">
+        <h1 class="cinematic-title">Filmiconnect</h1>
+        <p class="movie-focus">Mapping: <span>{{ movie.title }}</span></p>
+        <p class="director">Directed by {{ movie.director }}</p>
+        <div class="divider"></div>
+        <p class="description">{{ movie.description }}</p>
+      </div>
+    </section>
+
+    <section class="resonance-side">
+      <header>
+        <h2>What connects you to this film?</h2>
+        <p>Select the themes you resonated with</p>
+      </header>
+
+      <div class="theme-cloud">
+        <div *ngFor="let theme of availableThemes" class="theme-chip" [class.selected]="isSelected(theme.name)"
+          [class.active]="activeThemeName === theme.name" (click)="toggleTheme(theme.name)">
+          {{ theme.name }}
+          <span class="edit-icon" *ngIf="isSelected(theme.name)" (click)="editTheme(theme.name, $event)">✎</span>
+        </div>
+
+        <div class="add-custom">
+          <input #newThemeInput type="text" placeholder="Add your own theme..."
+            (keyup.enter)="addCustomTheme(newThemeInput.value); newThemeInput.value = ''">
+          <button (click)="addCustomTheme(newThemeInput.value); newThemeInput.value = ''">+</button>
+        </div>
+      </div>
+
+      <div class="journal-area" *ngIf="activeThemeName">
+        <div class="journal-card glass-card">
+          <div class="journal-header">
+            <label>Your words on <span>{{ activeThemeName }}</span></label>
+            <div class="journal-actions">
+              <button class="btn-reset" (click)="resetNote()" title="Reset Note">↺</button>
+              <button class="btn-close-journal" (click)="closeJournal()">✕</button>
+            </div>
+          </div>
+          <textarea [(ngModel)]="themeNotes[activeThemeName]" placeholder="Capture your feelings here..."></textarea>
+        </div>
+      </div>
+
+      <footer class="actions">
+        <button class="btn-finish" (click)="completeMapping()" [disabled]="!hasSelections">
+          Reflect your connect
+        </button>
+        <a routerLink="/" class="btn-back">Change Movie</a>
+      </footer>
+    </section>
+  </main>
+
+  <!-- The Curtain (Summary Overlay) -->
+  <app-reflection-canvas *ngIf="isSummaryVisible" [movie]="movie" [mappingData]="themeNotes"
+    (close)="isSummaryVisible = false">
+  </app-reflection-canvas>
+
+</div>

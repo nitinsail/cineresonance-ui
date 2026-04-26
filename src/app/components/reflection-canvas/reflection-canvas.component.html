@@ -1,0 +1,31 @@
+<div class="canvas-overlay">
+  <!-- The Cinematic Backdrop -->
+  <div class="summary-backdrop" [style.backgroundImage]="'url(' + movie.posterUrl + ')'"></div>
+
+  <div class="summary-content">
+    <header class="summary-header curtain-reveal">
+      <span class="eyebrow">Personal Reflection</span>
+      <h2 class="cinematic-title">{{ movie.title }}</h2>
+      <p class="director">A film by {{ movie.director }}</p>
+    </header>
+
+    <div class="reflection-list">
+      <div *ngFor="let theme of selectedThemes; let i = index" class="reflection-block"
+        [style.animationDelay]="(i * 0.4 + 1.2) + 's'">
+        <span class="theme-label">{{ theme }}</span>
+        <blockquote class="reflection-note">"{{ getNote(theme) }}"</blockquote>
+      </div>
+    </div>
+
+    <footer class="summary-footer" [style.animationDelay]="(selectedThemes.length * 0.4 + 1.5) + 's'">
+      <div class="divider"></div>
+      <div class="footer-actions">
+        <button (click)="close.emit()" class="btn-return">Return to Hall</button>
+        <span class="timestamp">{{ today | date:'mediumDate' }}</span>
+      </div>
+      <p class="branding"
+        style="text-align: center; margin-top: 2rem; font-size: 0.7rem; color: rgba(255,255,255,0.2); letter-spacing: 0.3em; text-transform: uppercase;">
+        Filmiconnect - Personal Mapping</p>
+    </footer>
+  </div>
+</div>
